@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Health, Body &amp; Fitness — Interactive Homework</title>
+<style>
+  :root {
+    --primary: #4F46E5;
+    --accent: #EC4899;
+    --teal: #0D9488;
+    --amber: #D97706;
+    --success: #16A34A;
+    --success-bg: #DCFCE7;
+    --error: #DC2626;
+    --error-bg: #FEE2E2;
+    --card-bg: rgba(255, 255, 255, 0.96);
+    --text-main: #0F172A;
+    --text-muted: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(135deg, #E0E7FF 0%, #FCE7F3 35%, #DBEAFE 70%, #D1FAE5 100%);
+    pointer-events: none;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 18px 12px 70px 12px;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 640px) {
+    body { padding: 24px 18px 90px 18px; }
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .hero {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 20px 20px;
+    box-shadow: 0 14px 36px rgba(79, 70, 229, 0.12);
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    margin-bottom: 22px;
+  }
+
+  @media (min-width: 640px) {
+    .hero { padding: 24px 28px; border-radius: 26px; margin-bottom: 26px; }
+  }
+
+  .creator-bar {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .creator-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #EEF2FF, #FCE7F3);
+    border: 1.5px solid #C7D2FE;
+    color: #312E81;
+    font-size: 0.84rem;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.08);
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+  }
+
+  .creator-badge:hover {
+    transform: translateY(-1px);
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.35rem, 4.5vw, 1.8rem);
+    font-weight: 800;
+    background: linear-gradient(90deg, #4F46E5, #EC4899, #0D9488);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    margin-top: 4px;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  @media (min-width: 640px) {
+    .hero-actions { width: auto; gap: 12px; }
+  }
+
+  .score-pill {
+    background: linear-gradient(135deg, #1E1B4B, #312E81);
+    color: #FFFFFF;
+    padding: 9px 16px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(49, 46, 129, 0.25);
+    text-align: center;
+    flex: 1;
+  }
+
+  @media (min-width: 640px) {
+    .score-pill { flex: initial; padding: 10px 18px; border-radius: 18px; }
+  }
+
+  .score-num {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #FDE047;
+  }
+
+  .score-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #C7D2FE;
+  }
+
+  .reset-btn {
+    background: #FFFFFF;
+    color: #1E1B4B;
+    border: 2px solid #C7D2FE;
+    padding: 12px 16px;
+    min-height: 48px;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    flex: 1;
+  }
+  @media (min-width: 640px) {
+    .reset-btn { flex: initial; }
+  }
+  .reset-btn:hover { background: #EEF2FF; }
+
+  /* Section Banners & Group Headers */
+  .section-banner {
+    border-radius: 20px;
+    padding: 16px 18px;
+    color: #FFFFFF;
+    margin: 26px 0 18px 0;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+  }
+  .section-banner h2 { font-size: 1.22rem; font-weight: 800; margin-bottom: 3px; }
+  .section-banner p { font-size: 0.9rem; opacity: 0.95; }
+
+  .ex-group-title {
+    background: rgba(255, 255, 255, 0.9);
+    border-left: 6px solid #4F46E5;
+    padding: 12px 16px;
+    border-radius: 14px;
+    margin: 22px 0 12px 0;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+  .ex-group-title h3 { font-size: 1.08rem; font-weight: 800; color: #1E1B4B; }
+  .ex-group-title p { font-size: 0.88rem; color: #475569; }
+
+  /* Detective Grid Cards */
+  .detective-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 640px) {
+    .detective-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .det-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 16px 18px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    border-top: 5px solid #EC4899;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .det-card.card-correct {
+    border-color: var(--success);
+    background-color: #F0FDF4;
+  }
+  .det-card.card-wrong {
+    border-color: var(--error);
+    background-color: #FEF2F2;
+  }
+
+  .det-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .det-icon {
+    font-size: 1.4rem;
+    background: #FCE7F3;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .det-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #9D174D;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .det-text {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #1E293B;
+    line-height: 1.5;
+  }
+
+  /* Question Cards & Inputs */
+  .q-card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    padding: 15px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .q-card.card-correct {
+    border-color: var(--success);
+    background-color: #F0FDF4;
+  }
+  .q-card.card-wrong {
+    border-color: var(--error);
+    background-color: #FEF2F2;
+  }
+
+  .q-prompt {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .form-badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #EEF2FF;
+    color: #4F46E5;
+    margin-bottom: 6px;
+  }
+
+  .time-marker {
+    background: #DBEAFE;
+    color: #1E40AF;
+    padding: 1px 7px;
+    border-radius: 6px;
+    font-weight: 800;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .text-input, .blank-select {
+    padding: 9px 12px;
+    min-height: 42px;
+    border-radius: 12px;
+    border: 2px solid #CBD5E1;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0F172A;
+    background: #FFFFFF;
+    outline: none;
+  }
+  .text-input:focus, .blank-select:focus {
+    border-color: #4F46E5;
+  }
+  .blank-select {
+    background: #EEF2FF;
+    border-color: #A5B4FC;
+    color: #312E81;
+    cursor: pointer;
+  }
+
+  .text-input.correct, .blank-select.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532D;
+  }
+  .text-input.wrong, .blank-select.wrong {
+    background: var(--error-bg);
+    border-color: var(--error);
+    color: #7F1D1D;
+    text-decoration: line-through;
+  }
+
+  .correct-ans-tag {
+    display: inline-block;
+    color: #15803D;
+    background: #DCFCE7;
+    border: 1.5px solid #86EFAC;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 8px;
+    margin-left: 6px;
+  }
+
+  /* Word Bank */
+  .word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+    border: 2px solid #F59E0B;
+    border-radius: 16px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .word-bank-label {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #92400E;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-right: 4px;
+  }
+  .word-chip {
+    background: #FFFFFF;
+    color: #1E1B4B;
+    border: 1.5px solid #F59E0B;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.12);
+  }
+
+  /* Story Box */
+  .story-box {
+    background: var(--card-bg);
+    border-radius: 22px;
+    padding: 18px 16px;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    font-size: 1.05rem;
+    line-height: 2.4;
+  }
+  @media (min-width: 640px) {
+    .story-box { padding: 22px; font-size: 1.1rem; }
+  }
+
+  .story-input {
+    width: 135px;
+    padding: 5px 10px;
+    min-height: 38px;
+    margin: 2px 3px;
+    text-align: center;
+  }
+
+  /* Bottom Action Bar & Share Box */
+  .bottom-action-card {
+    margin-top: 28px;
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 20px 18px;
+    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.95);
+  }
+
+  .action-panel {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 580px) {
+    .action-panel {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .btn-main {
+    border: none;
+    padding: 15px 18px;
+    min-height: 54px;
+    font-family: inherit;
+    font-size: 1.04rem;
+    font-weight: 800;
+    border-radius: 16px;
+    cursor: pointer;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    transition: transform 0.14s, opacity 0.2s;
+    width: 100%;
+  }
+  .btn-main:active { transform: scale(0.97); }
+  .btn-main:disabled { opacity: 0.65; cursor: wait; }
+
+  .btn-score {
+    background: linear-gradient(135deg, #4F46E5, #0D9488);
+  }
+
+  .btn-pdf {
+    background: linear-gradient(135deg, #F59E0B, #E11D48);
+  }
+
+  .score-banner {
+    display: none;
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 16px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+    background: #EEF2FF;
+    border: 2px solid #4F46E5;
+    color: #1E1B4B;
+  }
+
+  .score-banner-sub {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #475569;
+    margin-top: 4px;
+  }
+
+  .share-box {
+    display: none;
+    margin-top: 16px;
+    background: #F8FAFC;
+    border: 2px solid #0D9488;
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .share-title {
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 4px;
+  }
+
+  .share-sub {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .social-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 540px) {
+    .social-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .social-btn {
+    border: none;
+    padding: 12px 14px;
+    min-height: 48px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .social-btn:active { transform: scale(0.97); }
+
+  .bg-dl { background: #1E1B4B; }
+  .bg-wa { background: #25D366; }
+  .bg-tg { background: #0088CC; }
+  .bg-mail { background: #475569; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="hero">
+    <div class="creator-bar">
+      <span class="creator-badge">✍️ Автор: Молуд Атмани</span>
+    </div>
+    <div class="hero-top">
+      <div>
+        <h1>🩺 Homework: Health, Body &amp; Fitness</h1>
+        <p class="hero-sub">Complete all vocabulary and grammar exercises, click Show Score, and save or send your PDF report.</p>
+      </div>
+      <div class="hero-actions">
+        <div class="score-pill">
+          <div class="score-label">Total Score</div>
+          <div class="score-num" id="scoreDisplay">0 / 50</div>
+        </div>
+        <button class="reset-btn" type="button" onclick="renderAll()">🔄 Reset Homework</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PART 1: VOCABULARY -->
+  <div class="section-banner" style="background: linear-gradient(135deg, #0D9488, #059669);">
+    <h2>🩺 Part 1: Health, Body &amp; Fitness Vocabulary (26)</h2>
+    <p>Solve the health detective cases, match definitions and opposite adjectives, and complete the story with the word bank.</p>
+  </div>
+
+  <!-- EXERCISE 1: HEALTH DETECTIVE -->
+  <div class="ex-group-title" style="border-left-color:#EC4899;">
+    <h3>🕵️ Exercise 1: Health Detective — Solve the Problem (6)</h3>
+    <p>Read each real-life situation and type the target vocabulary word or phrasal verb.</p>
+  </div>
+  <div class="detective-grid" id="exDetective"></div>
+
+  <!-- EXERCISE 2: VOCABULARY DEFINITION MATCH -->
+  <div class="ex-group-title" style="border-left-color:#0D9488;">
+    <h3>🩺 Exercise 2: Health &amp; Fitness Definition Match (6)</h3>
+    <p>Read each definition and choose the matching word from the dropdown list.</p>
+  </div>
+  <div id="exDef"></div>
+
+  <!-- EXERCISE 3: OPPOSITE ADJECTIVES -->
+  <div class="ex-group-title" style="border-left-color:#7C3AED;">
+    <h3>🔄 Exercise 3: Match the Opposite Adjectives (6)</h3>
+    <p>Choose the adjective from our lesson with the <strong>opposite</strong> meaning.</p>
+  </div>
+  <div id="exOpp"></div>
+
+  <!-- EXERCISE 4: FILL IN THE BLANKS STORY -->
+  <div class="ex-group-title" style="border-left-color:#D97706;">
+    <h3>📖 Exercise 4: Fill in the Blanks — "Leo's Sick Day" (8)</h3>
+    <p>Use the shuffled word bank and type the right word into each blank.</p>
+  </div>
+  <div class="word-bank" id="storyWordBank"></div>
+  <div class="story-box" id="exStory"></div>
+
+  <!-- PART 2: GRAMMAR -->
+  <div class="section-banner" style="background: linear-gradient(135deg, #4F46E5, #0D9488);">
+    <h2>⏳ Part 2: Grammar Practice (24)</h2>
+    <p>Practice Present Simple vs. Present Continuous (+, -, ?) with time markers and prepositions (<strong>in</strong>, <strong>on</strong>, <strong>at</strong>).</p>
+  </div>
+
+  <!-- EXERCISE 5: PRESENT SIMPLE VS CONTINUOUS (WRITE VERB FORM 1) -->
+  <div class="ex-group-title" style="border-left-color:#4F46E5;">
+    <h3>🧠 Exercise 5: Present Simple or Present Continuous? (6)</h3>
+    <p>Look at the highlighted time markers and type the correct verb form in (+), (-), and (?) sentences.</p>
+  </div>
+  <div id="exG1"></div>
+
+  <!-- EXERCISE 6: PRESENT SIMPLE VS CONTINUOUS (WRITE VERB FORM 2) -->
+  <div class="ex-group-title" style="border-left-color:#0D9488;">
+    <h3>✍️ Exercise 6: Write the Correct Verb Form (+, -, ?) (6)</h3>
+    <p>Type the correct <strong>Present Simple</strong> or <strong>Present Continuous</strong> form of the verb in brackets.</p>
+  </div>
+  <div id="exG2"></div>
+
+  <!-- EXERCISE 7: PREPOSITIONS IN, ON, AT (DROPDOWN) -->
+  <div class="ex-group-title" style="border-left-color:#EC4899;">
+    <h3>📍 Exercise 7: Prepositions of Time &amp; Place — in, on, at (6)</h3>
+    <p>Select <strong>in</strong>, <strong>on</strong>, or <strong>at</strong> from the dropdown menu.</p>
+  </div>
+  <div id="exPrep1"></div>
+
+  <!-- EXERCISE 8: PREPOSITIONS IN, ON, AT (TYPE) -->
+  <div class="ex-group-title" style="border-left-color:#D97706;">
+    <h3>🗓️ Exercise 8: Type the Preposition — in, on, at (6)</h3>
+    <p>Type <strong>in</strong>, <strong>on</strong>, or <strong>at</strong> in each box.</p>
+  </div>
+  <div id="exPrep2"></div>
+
+  <!-- BOTTOM ACTION BAR -->
+  <div class="bottom-action-card">
+    <div class="action-panel">
+      <button type="button" class="btn-main btn-score" onclick="showScoreAndCorrect(true)">
+        <span>📊</span> Show Score
+      </button>
+      <button type="button" class="btn-main btn-pdf" id="sendPdfBtn" onclick="sendWorkAsPdf()">
+        <span>📤</span> Send as PDF
+      </button>
+    </div>
+
+    <div id="scoreBanner" class="score-banner"></div>
+
+    <div id="shareBox" class="share-box">
+      <div class="share-title">📄 Your Graded PDF Report Is Ready</div>
+      <div class="share-sub">Download your PDF report or share your score using an option below:</div>
+      <div class="social-grid">
+        <a class="social-btn bg-dl" id="dlPdfLink" href="#" download="Health_Body_Fitness_Homework.pdf">
+          ⬇️ Download PDF
+        </a>
+        <a class="social-btn bg-wa" id="waShareLink" href="#" target="_blank" rel="noopener">
+          💬 WhatsApp
+        </a>
+        <a class="social-btn bg-tg" id="tgShareLink" href="#" target="_blank" rel="noopener">
+          ✈️ Telegram
+        </a>
+        <a class="social-btn bg-mail" id="mailShareLink" href="#">
+          ✉️ Email
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="hwData" type="application/json">
+{
+  "detective": [
+    {
+      "icon": "👩‍⚕️",
+      "title": "Case #1 • At the Clinic",
+      "text": "Anna is in the hospital. A kind woman in a uniform checks her temperature and helps the doctor. Who is this person?",
+      "ans": ["nurse"],
+      "display": "nurse"
+    },
+    {
+      "icon": "🥤",
+      "title": "Case #2 • Hot Afternoon",
+      "text": "Mark exercises in the park for one hour on a hot day. Now his mouth is dry and he really wants a cold glass of water! How does he feel?",
+      "ans": ["thirsty"],
+      "display": "thirsty"
+    },
+    {
+      "icon": "🪥",
+      "title": "Case #3 • Morning Routine",
+      "text": "Sara eats breakfast every morning. Then she goes to the bathroom with toothpaste to keep her teeth clean. What verb describes this action?",
+      "ans": ["brush"],
+      "display": "brush"
+    },
+    {
+      "icon": "🛋️",
+      "title": "Case #4 • Very Tired",
+      "text": "David works all day and his back hurts. He goes to the sofa so his body is flat and he can rest. What two-word phrasal verb is this?",
+      "ans": ["lie down"],
+      "display": "lie down"
+    },
+    {
+      "icon": "⚠️",
+      "title": "Case #5 • Wet Floor",
+      "text": "There is water on the kitchen floor! Tom moves slowly so he does not fall and get hurt. What adjective describes Tom?",
+      "ans": ["careful"],
+      "display": "careful"
+    },
+    {
+      "icon": "🦘",
+      "title": "Case #6 • Over the Box",
+      "text": "There is a small box on the track in the gym. Leo pushes off the floor with both legs to go over it! What verb is this?",
+      "ans": ["jump"],
+      "display": "jump"
+    }
+  ],
+  "defOptions": ["pill", "hospital", "breathe", "hungry", "pain", "sore"],
+  "definitions": [
+    { "def": "1. 💊 A very small round medicine that you swallow with water.", "ans": "pill" },
+    { "def": "2. 🏥 A big building where doctors and nurses help sick people.", "ans": "hospital" },
+    { "def": "3. 🌬️ To take fresh air into your body through your nose or mouth.", "ans": "breathe" },
+    { "def": "4. 🍽️ Feeling that your stomach is empty and you want food.", "ans": "hungry" },
+    { "def": "5. ⚡ A strong, bad feeling when part of your body hurts.", "ans": "pain" },
+    { "def": "6. 😣 Hurting or uncomfortable, like your throat when you have a cold.", "ans": "sore" }
+  ],
+  "oppOptions": ["healthy", "slow", "weak", "worse", "well", "clean"],
+  "opposites": [
+    { "word": "sick", "ans": "healthy" },
+    { "word": "fast", "ans": "slow" },
+    { "word": "strong", "ans": "weak" },
+    { "word": "better", "ans": "worse" },
+    { "word": "ill", "ans": "well" },
+    { "word": "dirty", "ans": "clean" }
+  ],
+  "storyBank": ["sick", "hurts", "sore", "hospital", "nurse", "medicine", "rest", "healthy"],
+  "story": [
+    { "before": "On Monday, Leo wakes up and feels very", "ans": ["sick"], "display": "sick", "after": "." },
+    { "before": "His head", "ans": ["hurts"], "display": "hurts", "after": "a lot, and his legs feel weak." },
+    { "before": "His throat is", "ans": ["sore"], "display": "sore", "after": "when he drinks cold water." },
+    { "before": "Leo goes to the", "ans": ["hospital"], "display": "hospital", "after": "to see a kind" },
+    { "before": "", "ans": ["nurse"], "display": "nurse", "after": "." },
+    { "before": "She gives him some", "ans": ["medicine"], "display": "medicine", "after": "and says: 'Go home and" },
+    { "before": "", "ans": ["rest"], "display": "rest", "after": "in bed for two days.'" },
+    { "before": "Leo drinks tea, sleeps well, and on Thursday he feels", "ans": ["healthy"], "display": "healthy", "after": "and fit again!" }
+  ],
+  "g1": [
+    {
+      "badge": "(+) Positive • Routine & Habit",
+      "prompt": "1. 🪥 Sara ______________ (brush) her teeth <span class='time-marker'>every morning</span> and <span class='time-marker'>every night</span>.",
+      "answers": ["brushes"],
+      "hint": "brushes"
+    },
+    {
+      "badge": "(+) Positive • Happening Now",
+      "prompt": "2. 🛋️ Look! Tom ______________ (lie down) on the sofa <span class='time-marker'>right now</span> because he is tired.",
+      "answers": ["is lying down|'s lying down"],
+      "hint": "is lying down"
+    },
+    {
+      "badge": "(-) Negative • General Fact",
+      "prompt": "3. 🥗 Healthy people <span class='time-marker'>usually</span> ______________ (take) medicine every day.",
+      "answers": ["don't take|do not take"],
+      "hint": "don't take"
+    },
+    {
+      "badge": "(?) Question • Happening Now",
+      "prompt": "4. 🏥 Where ______________ Anna ______________ (go) <span class='time-marker'>at the moment</span>? To the hospital!",
+      "answers": ["is", "going"],
+      "hint": "is ... going"
+    },
+    {
+      "badge": "(?) Question • Routine & Habit",
+      "prompt": "5. 🏋️ How often ______________ you ______________ (exercise) at the park?",
+      "answers": ["do", "exercise"],
+      "hint": "do ... exercise"
+    },
+    {
+      "badge": "(-) Negative • Temporary Situation",
+      "prompt": "6. 🩹 David ______________ (exercise) <span class='time-marker'>this week</span> because his leg hurts.",
+      "answers": ["isn't exercising|is not exercising"],
+      "hint": "isn't exercising"
+    }
+  ],
+  "g2": [
+    {
+      "badge": "(+) Positive • Routine & Habit",
+      "prompt": "1. 👵 We ______________ (visit) Grandma at the hospital <span class='time-marker'>every Sunday</span>.",
+      "answers": ["visit"],
+      "hint": "visit"
+    },
+    {
+      "badge": "(+) Positive • Happening Now",
+      "prompt": "2. 🌬️ Listen! The nurse ______________ (help) the sick patient <span class='time-marker'>now</span>.",
+      "answers": ["is helping|'s helping"],
+      "hint": "is helping"
+    },
+    {
+      "badge": "(-) Negative • Routine & Habit",
+      "prompt": "3. 💊 Mark ______________ (feel) ill <span class='time-marker'>very often</span> because he eats healthy food.",
+      "answers": ["doesn't feel|does not feel"],
+      "hint": "doesn't feel"
+    },
+    {
+      "badge": "(?) Question • Happening Now",
+      "prompt": "4. 😣 ______________ your throat ______________ (hurt) <span class='time-marker'>today</span>?",
+      "answers": ["is", "hurting"],
+      "hint": "Is ... hurting"
+    },
+    {
+      "badge": "(?) Question • Routine & Habit",
+      "prompt": "5. 🧘 What time ______________ Leo ______________ (rest) <span class='time-marker'>in the afternoon</span>?",
+      "answers": ["does", "rest"],
+      "hint": "does ... rest"
+    },
+    {
+      "badge": "(-) Negative • Happening Now",
+      "prompt": "6. 🦘 Look at them! They ______________ (jump) over the high boxes <span class='time-marker'>right now</span>.",
+      "answers": ["aren't jumping|are not jumping"],
+      "hint": "aren't jumping"
+    }
+  ],
+  "prep1": [
+    { "before": "1. 🏥 My sister works as a nurse", "ans": "at", "after": "the hospital." },
+    { "before": "2. 🛏️ Tom is ill and resting", "ans": "in", "after": "bed today." },
+    { "before": "3. 🌬️ We breathe fresh air and exercise", "ans": "in", "after": "the morning." },
+    { "before": "4. 👩‍⚕️ Anna visits the clinic", "ans": "on", "after": "Sunday." },
+    { "before": "5. 💊 Take one small pill with water", "ans": "at", "after": "8 o'clock." },
+    { "before": "6. 🛋️ David is tired, so he lies down", "ans": "on", "after": "the sofa." }
+  ],
+  "prep2": [
+    { "before": "1. 🏠 Stay", "ans": ["at"], "hint": "at", "after": "home where it is warm and safe." },
+    { "before": "2. 🌙 I feel very sleepy", "ans": ["at"], "hint": "at", "after": "night after work." },
+    { "before": "3. ❄️ People often get a sore throat", "ans": ["in"], "hint": "in", "after": "winter." },
+    { "before": "4. 📅 Our fitness class starts", "ans": ["on"], "hint": "on", "after": "Monday morning." },
+    { "before": "5. 🍽️ I always feel hungry", "ans": ["at"], "hint": "at", "after": "noon." },
+    { "before": "6. 🌆 Sara stretches and rests her body", "ans": ["in"], "hint": "in", "after": "the evening." }
+  ]
+}
+</script>
+
+<script>
+  const DATA = JSON.parse(document.getElementById('hwData').textContent);
+  let score = 0;
+  const TOTAL = 50;
+  let lastScoreSummary = "";
+  let lastPdfObjectUrl = null;
+
+  function stripHtml(html) {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return (tmp.textContent || tmp.innerText || '').trim();
+  }
+
+  function normText(s) {
+    return s.trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
+  }
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function updateScore() {
+    document.getElementById('scoreDisplay').textContent = `${score} / ${TOTAL}`;
+  }
+
+  function renderAll() {
+    score = 0;
+    updateScore();
+
+    const banner = document.getElementById('scoreBanner');
+    const shareBox = document.getElementById('shareBox');
+    if (banner) banner.style.display = 'none';
+    if (shareBox) shareBox.style.display = 'none';
+
+    // 1. Health Detective (6)
+    document.getElementById('exDetective').innerHTML = DATA.detective.map((item, i) => `
+      <div class="det-card" id="det-card-${i}">
+        <div>
+          <div class="det-header">
+            <span class="det-icon">${item.icon}</span>
+            <span class="det-title">${item.title}</span>
+          </div>
+          <p class="det-text" style="margin-top:8px;">${item.text}</p>
+        </div>
+        <div class="input-row">
+          <input class="text-input" id="det-in-${i}" type="text" placeholder="Type answer..." style="max-width:190px;">
+          <span id="det-fb-${i}"></span>
+        </div>
+      </div>
+    `).join('');
+
+    // 2. Definition Match (6)
+    document.getElementById('exDef').innerHTML = DATA.definitions.map((item, i) => `
+      <div class="q-card" id="def-card-${i}">
+        <div class="q-prompt">${item.def}</div>
+        <div class="input-row">
+          <select class="blank-select" id="def-sel-${i}">
+            <option value="">-- Choose word --</option>
+            ${DATA.defOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+          </select>
+          <span id="def-fb-${i}"></span>
+        </div>
+      </div>
+    `).join('');
+
+    // 3. Opposite Adjectives (6)
+    document.getElementById('exOpp').innerHTML = DATA.opposites.map((item, i) => `
+      <div class="q-card" id="opp-card-${i}">
+        <div class="q-prompt" style="margin-bottom:0; line-height:2;">
+          ${i + 1}. Opposite of <strong>${item.word}</strong> &rarr;
+          <select class="blank-select" id="opp-sel-${i}">
+            <option value="">-- Choose opposite --</option>
+            ${DATA.oppOptions.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+          </select>
+          <span id="opp-fb-${i}"></span>
+        </div>
+      </div>
+    `).join('');
+
+    // 4. Shuffled Word Bank + Fill in the Blanks Story (8)
+    const shuffledBank = shuffleArray(DATA.storyBank);
+    document.getElementById('storyWordBank').innerHTML =
+      `<span class="word-bank-label">Word Bank:</span>` +
+      shuffledBank.map(w => `<span class="word-chip">${w}</span>`).join('');
+
+    document.getElementById('exStory').innerHTML = DATA.story.map((b, i) => `
+      <span>${b.before}
+        <input class="text-input story-input" id="story-in-${i}" type="text" placeholder="(${i + 1})">
+        <span id="story-fb-${i}"></span>
+      ${b.after}</span>
+    `).join(' ');
+
+    // 5. Present Simple vs Continuous 1 (6)
+    document.getElementById('exG1').innerHTML = DATA.g1.map((item, i) => `
+      <div class="q-card" id="g1-card-${i}">
+        <span class="form-badge">${item.badge}</span>
+        <div class="q-prompt">${item.prompt}</div>
+        <div class="input-row">
+          ${item.answers.map((_, k) => `
+            <input class="text-input" id="g1-in-${i}-${k}" type="text"
+              placeholder="${item.answers.length > 1 ? `Blank ${k + 1}...` : 'Type verb form...'}"
+              style="max-width:190px;">
+          `).join('')}
+          <span id="g1-fb-${i}"></span>
+        </div>
+      </div>
+    `).join('');
+
+    // 6. Present Simple vs Continuous 2 (6)
+    document.getElementById('exG2').innerHTML = DATA.g2.map((item, i) => `
+      <div class="q-card" id="g2-card-${i}">
+        <span class="form-badge">${item.badge}</span>
+        <div class="q-prompt">${item.prompt}</div>
+        <div class="input-row">
+          ${item.answers.map((_, k) => `
+            <input class="text-input" id="g2-in-${i}-${k}" type="text"
+              placeholder="${item.answers.length > 1 ? `Blank ${k + 1}...` : 'Type verb form...'}"
+              style="max-width:190px;">
+          `).join('')}
+          <span id="g2-fb-${i}"></span>
+        </div>
+      </div>
+    `).join('');
+
+    // 7. Prepositions Dropdowns (6)
+    document.getElementById('exPrep1').innerHTML = DATA.prep1.map((item, i) => `
+      <div class="q-card" id="p1-card-${i}">
+        <div class="q-prompt" style="margin-bottom:0; line-height:2;">
+          ${item.before}
+          <select class="blank-select" id="p1-sel-${i}">
+            <option value="">--</option>
+            <option value="in">in</option>
+            <option value="on">on</option>
+            <option value="at">at</option>
+          </select>
+          <span id="p1-fb-${i}"></span>
+          ${item.after}
+        </div>
+      </div>
+    `).join('');
+
+    // 8. Prepositions Write (6)
+    document.getElementById('exPrep2').innerHTML = DATA.prep2.map((item, i) => `
+      <div class="q-card" id="p2-card-${i}">
+        <div class="q-prompt" style="margin-bottom:0; line-height:2;">
+          ${item.before}
+          <input class="text-input" id="p2-in-${i}" type="text" placeholder="in / on / at" style="width:110px; text-align:center;">
+          <span id="p2-fb-${i}"></span>
+          ${item.after}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function gradeAllExercises() {
+    score = 0;
+
+    function markTextField(inp, card, fbEl, validList, displayCorrect) {
+      inp.disabled = true;
+      inp.classList.remove('correct', 'wrong');
+      if (card) card.classList.remove('card-correct', 'card-wrong');
+      fbEl.innerHTML = '';
+
+      const raw = inp.value.trim();
+      const val = normText(raw);
+      const isRight = val !== '' && validList.map(normText).includes(val);
+
+      if (card) {
+        card.dataset.isCorrect = isRight ? 'true' : 'false';
+        card.dataset.userChoice = raw || 'Not answered';
+        card.dataset.correctChoice = displayCorrect;
+      }
+
+      if (isRight) {
+        score++;
+        inp.classList.add('correct');
+        if (card) card.classList.add('card-correct');
+      } else {
+        inp.classList.add('wrong');
+        if (card) card.classList.add('card-wrong');
+        fbEl.innerHTML = `<span class="correct-ans-tag">✔ ${displayCorrect}</span>`;
+      }
+    }
+
+    function markSelectField(sel, card, fbEl, expectedAns) {
+      sel.disabled = true;
+      sel.classList.remove('correct', 'wrong');
+      if (card) card.classList.remove('card-correct', 'card-wrong');
+      fbEl.innerHTML = '';
+
+      const raw = sel.value;
+      const isRight = raw !== '' && normText(raw) === normText(expectedAns);
+
+      if (card) {
+        card.dataset.isCorrect = isRight ? 'true' : 'false';
+        card.dataset.userChoice = raw || 'Not answered';
+        card.dataset.correctChoice = expectedAns;
+      }
+
+      if (isRight) {
+        score++;
+        sel.classList.add('correct');
+        if (card) card.classList.add('card-correct');
+      } else {
+        sel.classList.add('wrong');
+        if (card) card.classList.add('card-wrong');
+        fbEl.innerHTML = `<span class="correct-ans-tag">✔ ${expectedAns}</span>`;
+      }
+    }
+
+    function markMultiVerbExercise(list, prefix) {
+      list.forEach((item, i) => {
+        const inputs = item.answers.map((_, k) => document.getElementById(`${prefix}-in-${i}-${k}`));
+        const card = document.getElementById(`${prefix}-card-${i}`);
+        const fb = document.getElementById(`${prefix}-fb-${i}`);
+        card.classList.remove('card-correct', 'card-wrong');
+        fb.innerHTML = '';
+
+        let allRight = true;
+        const typedParts = [];
+
+        inputs.forEach((inp, k) => {
+          inp.disabled = true;
+          inp.classList.remove('correct', 'wrong');
+          const raw = inp.value.trim();
+          typedParts.push(raw);
+          const val = normText(raw);
+          const validList = item.answers[k].split('|').map(normText);
+
+          if (val !== '' && validList.includes(val)) {
+            inp.classList.add('correct');
+          } else {
+            inp.classList.add('wrong');
+            allRight = false;
+          }
+        });
+
+        const joinedUser = typedParts.filter(Boolean).join(' / ') || 'Not answered';
+        card.dataset.isCorrect = allRight ? 'true' : 'false';
+        card.dataset.userChoice = joinedUser;
+        card.dataset.correctChoice = item.hint;
+
+        if (allRight) {
+          score++;
+          card.classList.add('card-correct');
+        } else {
+          card.classList.add('card-wrong');
+          fb.innerHTML = `<span class="correct-ans-tag">✔ ${item.hint}</span>`;
+        }
+      });
+    }
+
+    // 1. Health Detective (6)
+    DATA.detective.forEach((item, i) => {
+      markTextField(
+        document.getElementById(`det-in-${i}`),
+        document.getElementById(`det-card-${i}`),
+        document.getElementById(`det-fb-${i}`),
+        item.ans,
+        item.display
+      );
+    });
+
+    // 2. Definition Match (6)
+    DATA.definitions.forEach((item, i) => {
+      markSelectField(
+        document.getElementById(`def-sel-${i}`),
+        document.getElementById(`def-card-${i}`),
+        document.getElementById(`def-fb-${i}`),
+        item.ans
+      );
+    });
+
+    // 3. Opposite Adjectives (6)
+    DATA.opposites.forEach((item, i) => {
+      markSelectField(
+        document.getElementById(`opp-sel-${i}`),
+        document.getElementById(`opp-card-${i}`),
+        document.getElementById(`opp-fb-${i}`),
+        item.ans
+      );
+    });
+
+    // 4. Story Blanks (8)
+    DATA.story.forEach((b, i) => {
+      const inp = document.getElementById(`story-in-${i}`);
+      const fb = document.getElementById(`story-fb-${i}`);
+      inp.disabled = true;
+      inp.classList.remove('correct', 'wrong');
+      fb.innerHTML = '';
+
+      const raw = inp.value.trim();
+      const val = normText(raw);
+      const isRight = val !== '' && b.ans.map(normText).includes(val);
+      inp.dataset.isCorrect = isRight ? 'true' : 'false';
+      inp.dataset.userChoice = raw || 'Not answered';
+      inp.dataset.correctChoice = b.display;
+
+      if (isRight) {
+        score++;
+        inp.classList.add('correct');
+      } else {
+        inp.classList.add('wrong');
+        fb.innerHTML = `<span class="correct-ans-tag">✔ ${b.display}</span>`;
+      }
+    });
+
+    // 5. Present Simple vs Continuous 1 (6)
+    markMultiVerbExercise(DATA.g1, 'g1');
+
+    // 6. Present Simple vs Continuous 2 (6)
+    markMultiVerbExercise(DATA.g2, 'g2');
+
+    // 7. Prepositions Dropdowns (6)
+    DATA.prep1.forEach((item, i) => {
+      markSelectField(
+        document.getElementById(`p1-sel-${i}`),
+        document.getElementById(`p1-card-${i}`),
+        document.getElementById(`p1-fb-${i}`),
+        item.ans
+      );
+    });
+
+    // 8. Prepositions Write (6)
+    DATA.prep2.forEach((item, i) => {
+      markTextField(
+        document.getElementById(`p2-in-${i}`),
+        document.getElementById(`p2-card-${i}`),
+        document.getElementById(`p2-fb-${i}`),
+        item.ans,
+        item.hint
+      );
+    });
+
+    updateScore();
+  }
+
+  function collectGradedItems() {
+    const items = [];
+
+    items.push({ type: 'header', text: 'Part 1: Health, Body & Fitness Vocabulary (26 items)' });
+
+    DATA.detective.forEach((item, i) => {
+      const card = document.getElementById(`det-card-${i}`);
+      items.push({
+        type: 'item',
+        prompt: `Ex 1.${i + 1} (${item.title}): ${item.text}`,
+        isCorrect: card.dataset.isCorrect === 'true',
+        userAnswer: card.dataset.userChoice || 'Not answered',
+        correctAnswer: item.display
+      });
+    });
+
+    DATA.definitions.forEach((item, i) => {
+      const card = document.getElementById(`def-card-${i}`);
+      items.push({
+        type: 'item',
+        prompt: `Ex 2.${i + 1} (Definition): ${item.def}`,
+        isCorrect: card.dataset.isCorrect === 'true',
+        userAnswer: card.dataset.userChoice || 'Not answered',
+        correctAnswer: item.ans
+      });
+    });
+
+    DATA.opposites.forEach((item, i) => {
+      const card = document.getElementById(`opp-card-${i}`);
+      items.push({
+        type: 'item',
+        prompt: `Ex 3.${i + 1} (Opposite of "${item.word}")`,
+        isCorrect: card.dataset.isCorrect === 'true',
+        userAnswer: card.dataset.userChoice || 'Not answered',
+        correctAnswer: item.ans
+      });
+    });
+
+    DATA.story.forEach((b, i) => {
+      const inp = document.getElementById(`story-in-${i}`);
+      const snippet = `${b.before} [___] ${b.after}`.trim();
+      items.push({
+        type: 'item',
+        prompt: `Ex 4.${i + 1} (Story): ${snippet}`,
+        isCorrect: inp.dataset.isCorrect === 'true',
+        userAnswer: inp.dataset.userChoice || 'Not answered',
+        correctAnswer: b.display
+      });
+    });
+
+    items.push({ type: 'header', text: 'Part 2: Grammar Practice (24 items)' });
+
+    DATA.g1.forEach((item, i) => {
+      const card = document.getElementById(`g1-card-${i}`);
+      items.push({
+        type: 'item',
+        prompt: `Ex 5.${i + 1} (${item.badge}): ${stripHtml(item.prompt)}`,
+        isCorrect: card.dataset.isCorrect === 'true',
+        userAnswer: card.dataset.userChoice || 'Not answered',
+        correctAnswer: item.hint
+      });
+    });
+
+    DATA.g2.forEach((item, i) => {
+      const card = document.getElementById(`g2-card-${i}`);
+      items.push({
+        type: 'item',
+        prompt: `Ex 6.${i + 1} (${item.badge}): ${stripHtml(item.prompt)}`,
+        isCorrect: card.dataset.isCorrect === 'true',
+        userAnswer: card.dataset.userChoice || 'Not answered',
+        correctAnswer: item.hint
+      });
+    });
+
+    DATA.prep1.forEach((item, i) => {
+      const card = document.getElementById(`p1-card-${i}`);
+      items.push({
+        type: 'item',
+        prompt: `Ex 7.${i + 1} (Prepositions): ${item.before} [___] ${item.after}`,
+        isCorrect: card.dataset.isCorrect === 'true',
+        userAnswer: card.dataset.userChoice || 'Not answered',
+        correctAnswer: item.ans
+      });
+    });
+
+    DATA.prep2.forEach((item, i) => {
+      const card = document.getElementById(`p2-card-${i}`);
+      items.push({
+        type: 'item',
+        prompt: `Ex 8.${i + 1} (Prepositions): ${item.before} [___] ${item.after}`,
+        isCorrect: card.dataset.isCorrect === 'true',
+        userAnswer: card.dataset.userChoice || 'Not answered',
+        correctAnswer: item.hint
+      });
+    });
+
+    return items;
+  }
+
+  function showScoreAndCorrect(shouldScroll) {
+    gradeAllExercises();
+
+    const pct = Math.round((score / TOTAL) * 100);
+    lastScoreSummary = `Final Score: ${score} / ${TOTAL} (${pct}%)`;
+
+    const banner = document.getElementById('scoreBanner');
+    banner.style.display = 'block';
+    banner.innerHTML = `🏆 ${lastScoreSummary}<span class="score-banner-sub">All ${TOTAL} items have been checked and graded.</span>`;
+
+    if (shouldScroll) {
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    return { score, total: TOTAL, pct };
+  }
+
+  function wrapTextLTR(ctx, text, maxWidth) {
+    const words = text.split(' ');
+    const lines = [];
+    let currentLine = '';
+
+    for (let i = 0; i < words.length; i++) {
+      const testLine = currentLine ? `${currentLine} ${words[i]}` : words[i];
+      if (ctx.measureText(testLine).width > maxWidth && currentLine) {
+        lines.push(currentLine);
+        currentLine = words[i];
+      } else {
+        currentLine = testLine;
+      }
+    }
+    if (currentLine) lines.push(currentLine);
+    return lines;
+  }
+
+  function renderWorksheetPagesToJpegs(scoreData, gradedItems) {
+    const pageW = 1240;
+    const pageH = 1754;
+    const margin = 72;
+    const contentW = pageW - margin * 2;
+    const pages = [];
+
+    function createPageCanvas() {
+      const canvas = document.createElement('canvas');
+      canvas.width = pageW;
+      canvas.height = pageH;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, pageW, pageH);
+      ctx.direction = 'ltr';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      return { canvas, ctx };
+    }
+
+    let current = createPageCanvas();
+    let y = margin;
+
+    current.ctx.fillStyle = '#4F46E5';
+    current.ctx.font = 'bold 22px Arial, sans-serif';
+    current.ctx.textAlign = 'center';
+    current.ctx.fillText('Автор: Молуд Атмани', pageW / 2, y);
+    y += 38;
+
+    current.ctx.fillStyle = '#1E1B4B';
+    current.ctx.font = 'bold 34px Arial, sans-serif';
+    current.ctx.fillText('Homework: Health, Body & Fitness', pageW / 2, y);
+    y += 56;
+
+    current.ctx.fillStyle = '#EEF2FF';
+    current.ctx.fillRect(margin, y, contentW, 64);
+    current.ctx.strokeStyle = '#4F46E5';
+    current.ctx.lineWidth = 3;
+    current.ctx.strokeRect(margin, y, contentW, 64);
+
+    current.ctx.fillStyle = '#1E1B4B';
+    current.ctx.font = 'bold 30px Arial, sans-serif';
+    current.ctx.fillText(`Total Score: ${scoreData.score} / ${scoreData.total} (${scoreData.pct}%)`, pageW / 2, y + 16);
+    y += 90;
+
+    current.ctx.textAlign = 'left';
+
+    for (let i = 0; i < gradedItems.length; i++) {
+      const entry = gradedItems[i];
+
+      if (entry.type === 'header') {
+        if (y + 84 > pageH - margin) {
+          pages.push(current.canvas);
+          current = createPageCanvas();
+          y = margin;
+        }
+        y += 10;
+        current.ctx.fillStyle = '#4F46E5';
+        current.ctx.fillRect(margin, y, contentW, 50);
+        current.ctx.fillStyle = '#FFFFFF';
+        current.ctx.font = 'bold 25px Arial, sans-serif';
+        current.ctx.fillText(entry.text, margin + 18, y + 12);
+        y += 66;
+      } else {
+        current.ctx.font = 'bold 22px Arial, sans-serif';
+        const promptLines = wrapTextLTR(current.ctx, entry.prompt, contentW - 40);
+        const blockH = (promptLines.length * 32) + (entry.isCorrect ? 46 : 84) + 20;
+
+        if (y + blockH > pageH - margin) {
+          pages.push(current.canvas);
+          current = createPageCanvas();
+          y = margin;
+        }
+
+        current.ctx.fillStyle = entry.isCorrect ? '#F0FDF4' : '#FEF2F2';
+        current.ctx.fillRect(margin, y, contentW, blockH - 10);
+        current.ctx.strokeStyle = entry.isCorrect ? '#16A34A' : '#DC2626';
+        current.ctx.lineWidth = 2.5;
+        current.ctx.strokeRect(margin, y, contentW, blockH - 10);
+
+        let innerY = y + 12;
+        const leftX = margin + 20;
+
+        current.ctx.fillStyle = '#0F172A';
+        current.ctx.font = 'bold 22px Arial, sans-serif';
+        for (let p = 0; p < promptLines.length; p++) {
+          current.ctx.fillText(promptLines[p], leftX, innerY);
+          innerY += 32;
+        }
+
+        if (entry.isCorrect) {
+          current.ctx.fillStyle = '#16A34A';
+          current.ctx.font = 'bold 21px Arial, sans-serif';
+          current.ctx.fillText(`✔ Your answer: ${entry.userAnswer}`, leftX, innerY + 4);
+        } else {
+          const wrongStr = `✖ Your answer: ${entry.userAnswer}`;
+          current.ctx.fillStyle = '#DC2626';
+          current.ctx.font = 'bold 21px Arial, sans-serif';
+          const wy = innerY + 4;
+          current.ctx.fillText(wrongStr, leftX, wy);
+
+          const textW = current.ctx.measureText(wrongStr).width;
+          current.ctx.strokeStyle = '#DC2626';
+          current.ctx.lineWidth = 2.5;
+          current.ctx.beginPath();
+          current.ctx.moveTo(leftX, wy + 12);
+          current.ctx.lineTo(leftX + textW, wy + 12);
+          current.ctx.stroke();
+
+          innerY += 36;
+          current.ctx.fillStyle = '#16A34A';
+          current.ctx.fillText(`✔ Correct: ${entry.correctAnswer}`, leftX, innerY + 4);
+        }
+
+        y += blockH;
+      }
+    }
+
+    pages.push(current.canvas);
+    return pages.map(c => c.toDataURL('image/jpeg', 0.9));
+  }
+
+  function buildMultiPageImagePdfBlob(jpegDataUrls) {
+    function dataUrlToBytes(dataUrl) {
+      const base64 = dataUrl.split(',')[1];
+      const bin = atob(base64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        arr[i] = bin.charCodeAt(i);
+      }
+      return arr;
+    }
+
+    const chunks = [];
+    const offsets = new Array(1).fill(0);
+    let byteLen = 0;
+
+    function pushStr(str) {
+      const enc = new TextEncoder().encode(str);
+      chunks.push(enc);
+      byteLen += enc.length;
+    }
+
+    function pushBytes(u8) {
+      chunks.push(u8);
+      byteLen += u8.length;
+    }
+
+    function markObj() {
+      offsets.push(byteLen);
+    }
+
+    pushStr('%PDF-1.4\n');
+
+    const numPages = jpegDataUrls.length;
+    const pageRefs = [];
+    for (let i = 0; i < numPages; i++) {
+      pageRefs.push(`${3 + i * 3} 0 R`);
+    }
+
+    markObj();
+    pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+    markObj();
+    pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageRefs.join(' ')}] /Count ${numPages} >>\nendobj\n`);
+
+    for (let i = 0; i < numPages; i++) {
+      const pageObj = 3 + i * 3;
+      const contentObj = 4 + i * 3;
+      const imgObj = 5 + i * 3;
+      const imgBytes = dataUrlToBytes(jpegDataUrls[i]);
+      const streamCmd = 'q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n';
+
+      markObj();
+      pushStr(
+        `${pageObj} 0 obj\n` +
+        `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] ` +
+        `/Resources << /XObject << /Im0 ${imgObj} 0 R >> >> ` +
+        `/Contents ${contentObj} 0 R >>\nendobj\n`
+      );
+
+      markObj();
+      pushStr(
+        `${contentObj} 0 obj\n<< /Length ${streamCmd.length} >>\nstream\n` +
+        streamCmd +
+        `\nendstream\nendobj\n`
+      );
+
+      markObj();
+      pushStr(
+        `${imgObj} 0 obj\n` +
+        `<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 ` +
+        `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode ` +
+        `/Length ${imgBytes.length} >>\nstream\n`
+      );
+      pushBytes(imgBytes);
+      pushStr('\nendstream\nendobj\n');
+    }
+
+    const xrefPos = byteLen;
+    pushStr(`xref\n0 ${offsets.length}\n`);
+    pushStr('0000000000 65535 f \n');
+    for (let i = 1; i < offsets.length; i++) {
+      pushStr(`${String(offsets[i]).padStart(10, '0')} 00000 n \n`);
+    }
+    pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+
+    return new Blob(chunks, { type: 'application/pdf' });
+  }
+
+  async function sendWorkAsPdf() {
+    const btn = document.getElementById('sendPdfBtn');
+    btn.disabled = true;
+
+    try {
+      const scoreData = showScoreAndCorrect(false);
+      const gradedItems = collectGradedItems();
+      const pageImages = renderWorksheetPagesToJpegs(scoreData, gradedItems);
+      const pdfBlob = buildMultiPageImagePdfBlob(pageImages);
+      const pdfFile = new File([pdfBlob], 'Health_Body_Fitness_Homework.pdf', { type: 'application/pdf' });
+
+      if (lastPdfObjectUrl) {
+        URL.revokeObjectURL(lastPdfObjectUrl);
+      }
+      lastPdfObjectUrl = URL.createObjectURL(pdfBlob);
+
+      if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        await navigator.share({
+          title: 'Health, Body & Fitness Homework Report',
+          text: `Health, Body & Fitness Homework — ${lastScoreSummary}`,
+          files: [pdfFile]
+        });
+      } else {
+        const shareText = encodeURIComponent(
+          `Hello! I completed the English Homework (Health, Body & Fitness).\n${lastScoreSummary}`
+        );
+        document.getElementById('dlPdfLink').href = lastPdfObjectUrl;
+        document.getElementById('waShareLink').href = `https://wa.me/?text=${shareText}`;
+        document.getElementById('tgShareLink').href = `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${shareText}`;
+        document.getElementById('mailShareLink').href = `mailto:?subject=${encodeURIComponent('Health, Body & Fitness Homework Report')}&body=${shareText}`;
+
+        const shareBox = document.getElementById('shareBox');
+        shareBox.style.display = 'block';
+        shareBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } catch (err) {
+      if (err && err.name !== 'AbortError') {
+        console.error(err);
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  renderAll();
+</script>
+
+</body>
+</html>
+
+
